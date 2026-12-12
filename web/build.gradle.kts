@@ -47,7 +47,6 @@ rootProject.plugins.withType<YarnPlugin> {
     yarnLockAutoReplace = false
 
     resolution("ajv", "8.20.0")
-    resolution("async", "2.6.4")
     resolution("body-parser", "1.20.9")
     resolution("brace-expansion", "5.0.12")
     resolution("braces", "3.0.3")
@@ -57,7 +56,6 @@ rootProject.plugins.withType<YarnPlugin> {
     resolution("cross-spawn", "7.1.2")
     resolution("diff", "5.2.2")
     resolution("engine.io", "6.6.13")
-    resolution("eventsource", "1.1.1")
     resolution("express", "4.22.2")
     resolution("fast-uri", "3.1.9")
     resolution("flatted", "3.4.2")
@@ -65,9 +63,7 @@ rootProject.plugins.withType<YarnPlugin> {
     resolution("glob", "14.0.6")
     resolution("http-proxy-middleware", "2.0.12")
     resolution("js-yaml", "4.3.2")
-    resolution("json5", "2.2.2")
     resolution("launch-editor", "2.14.2")
-    resolution("loader-utils", "2.0.4")
     resolution("lodash", "4.18.1")
     resolution("micromatch", "4.0.8")
     resolution("minimatch", "11.0.10")
