@@ -1,5 +1,17 @@
 import com.github.benmanes.gradle.versions.updates.DependencyUpdatesTask
 
+buildscript {
+  dependencies {
+    constraints {
+      // sshj (via the ftp-upload plugin) still pulls BouncyCastle 1.75, which has open
+      // advisories. Raise the whole family on the build classpath until the plugin updates.
+      classpath(libs.bouncycastle.bcprov)
+      classpath(libs.bouncycastle.bcpkix)
+      classpath(libs.bouncycastle.bcutil)
+    }
+  }
+}
+
 plugins {
   alias(libs.plugins.kotlin.multiplatform) apply false
   alias(libs.plugins.kotlin.serialization) apply false
