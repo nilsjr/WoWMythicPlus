@@ -1,14 +1,14 @@
 [versions]
-buildConfig = "5.5.4"
-coroutines = "1.10.1"
+buildConfig = "6.1.2"
+coroutines = "1.11.0"
 detekt = "1.23.8"
-ftpUpload = "0.5.0"
-gradleVersionsPlugin = "0.52.0"
-jetbrainsCompose = "1.7.3"
-kotlin = "2.1.20"
-kotlinx-datetime = "0.6.2"
-ktor = "3.1.1"
-serialization = "1.8.0"
+ftpUpload = "0.5.1"
+gradleVersionsPlugin = "0.67.0"
+jetbrainsCompose = "1.13.0"
+kotlin = "2.5.0"
+kotlinx-datetime = "0.9.0"
+ktor = "3.6.3"
+serialization = "1.13.0"
 
 [libraries]
 coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
@@ -32,7 +32,7 @@ serializationJson = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json
 buildconfig = { id = "com.github.gmazzo.buildconfig", version.ref = "buildConfig" }
 detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
 ftpupload = { id = "de.nilsdruyen.gradle-ftp-upload-plugin", version.ref = "ftpUpload" }
-gradleVersions = { id = "com.github.ben-manes.versions", version.ref = "gradleVersionsPlugin" }
+gradleVersions = { id = "io.github.ben-manes.versions", version.ref = "gradleVersionsPlugin" }
 jetbrains-compose = { id = "org.jetbrains.compose", version.ref = "jetbrainsCompose" }
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }

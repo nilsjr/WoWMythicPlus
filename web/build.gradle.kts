@@ -1,3 +1,4 @@
+
 import de.nilsdruyen.gradle.ftp.UploadExtension
 import org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsRootExtension
 import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnLockMismatchReport
@@ -18,6 +19,9 @@ kotlin {
   js(IR) {
     browser()
     binaries.executable()
+  }
+  compilerOptions {
+    optIn.add("kotlin.time.ExperimentalTime")
   }
   sourceSets {
     val jsMain by getting {
@@ -42,18 +46,51 @@ rootProject.plugins.withType<YarnPlugin> {
     yarnLockMismatchReport = YarnLockMismatchReport.WARNING
     yarnLockAutoReplace = false
 
-    resolution("async", "2.6.4")
-    resolution("eventsource", "1.1.1")
-    resolution("json5", "2.2.2")
-    resolution("loader-utils", "2.0.4")
+    resolution("ajv", "8.20.0")
+    resolution("body-parser", "1.20.9")
+    resolution("brace-expansion", "5.0.12")
+    resolution("braces", "3.0.3")
+    resolution("browserslist", "4.28.7")
+    resolution("compression", "1.8.2")
+    resolution("cookie", "0.7.2")
+    resolution("cross-spawn", "7.1.2")
+    resolution("diff", "5.2.2")
+    resolution("engine.io", "6.6.13")
+    resolution("express", "4.22.2")
+    resolution("fast-uri", "3.1.9")
+    resolution("flatted", "3.4.2")
+    resolution("follow-redirects", "1.16.2")
+    resolution("glob", "14.0.6")
+    resolution("http-proxy-middleware", "2.0.12")
+    resolution("js-yaml", "4.3.2")
+    resolution("launch-editor", "2.14.2")
+    resolution("lodash", "4.18.1")
+    resolution("micromatch", "4.0.8")
+    resolution("minimatch", "11.0.10")
     resolution("minimist", "1.2.6")
-    resolution("socket.io-parser", "4.2.3")
+    resolution("nanoid", "3.3.18")
+    resolution("on-headers", "1.1.0")
+    resolution("path-to-regexp", "0.1.13")
+    resolution("picomatch", "2.3.2")
+    resolution("proxy-addr", "2.0.8")
+    resolution("qs", "6.16.2")
+    resolution("send", "0.19.2")
+    resolution("serialize-javascript", "7.1.4")
+    resolution("serve-static", "1.16.3")
+    resolution("shell-quote", "1.11.0")
+    resolution("socket.io", "4.8.3")
+    resolution("socket.io-parser", "4.2.7")
+    resolution("source-map-js", "1.2.2")
+    resolution("tmp", "0.2.7")
     resolution("ua-parser-js", "0.7.33")
-    resolution("http-proxy-middleware", "2.0.7")
+    resolution("terser", "5.51.4")
+    resolution("uuid", "11.1.1")
+    resolution("websocket-driver", "0.8.3")
+    resolution("ws", "8.23.0")
   }
   rootProject.the<NodeJsRootExtension>().apply {
-    versions.webpackDevServer.version = "5.0.4"
-    versions.webpack.version = "5.91.0"
+    versions.webpackDevServer.version = "5.2.6"
+    versions.webpack.version = "5.109.0"
     versions.webpackCli.version = "5.1.4"
     versions.karma.version = "6.4.0"
     versions.mocha.version = "10.0.0"
@@ -72,7 +109,7 @@ configure<UploadExtension> {
   username = properties.getOrDefault("ftp.username", "").toString()
   password = properties.getOrDefault("ftp.password", "").toString()
   sourceDir = "${project.layout.buildDirectory.get()}/processedResources/js/main"
-  targetDir =  "${properties["wowmyhthicplus.serverPath"].toString()}/web/wowmythicplus"
+  targetDir = "${properties["wowmyhthicplus.serverPath"]}/web/wowmythicplus"
   clearDirectoryBeforeUpload = true
 }
 
