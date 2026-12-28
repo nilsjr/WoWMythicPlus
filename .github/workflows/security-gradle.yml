@@ -238,15 +238,18 @@ jobs:
           # These findings have nowhere else to go: they produce no PR, because nothing
           # changed, and a job summary on a scheduled run is read by nobody. One issue,
           # reused week to week, is the only durable place for them.
-          EXISTING=$(gh issue list --state open --label security \
+          # Omit --label security because created issues landed with no labels, causing
+          # every weekly run to miss them and open duplicates.
+          EXISTING_ALL=$(gh issue list --state open --limit 100 \
             --search "$ISSUE_TITLE in:title" --json number,title \
-            -q ".[] | select(.title == \"$ISSUE_TITLE\") | .number" | head -1)
+            -q ".[] | select(.title == \"$ISSUE_TITLE\") | .number")
+          EXISTING=${EXISTING_ALL%%$'\n'*}
 
           if [ "${{ steps.apply.outputs.unfixable }}" = "0" ]; then
-            if [ -n "$EXISTING" ]; then
-              gh issue close "$EXISTING" \
+            for num in $EXISTING_ALL; do
+              gh issue close "$num" \
                 --comment "No unfixable HIGH or CRITICAL advisory remains on the Gradle classpath."
-            fi
+            done
             exit 0
           fi
 
