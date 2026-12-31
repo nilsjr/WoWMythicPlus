@@ -60,13 +60,13 @@ rootProject.plugins.withType<YarnPlugin> {
     resolution("fast-uri", "3.1.9")
     resolution("flatted", "3.4.2")
     resolution("follow-redirects", "1.16.2")
-    resolution("glob", "14.0.6")
+    resolution("glob", "15.0.14")
     resolution("http-proxy-middleware", "2.0.12")
-    resolution("js-yaml", "4.3.2")
+    resolution("js-yaml", "4.3.3")
     resolution("launch-editor", "2.14.2")
     resolution("lodash", "4.18.1")
     resolution("micromatch", "4.0.8")
-    resolution("minimatch", "11.0.25")
+    resolution("minimatch", "11.0.26")
     resolution("minimist", "1.2.6")
     resolution("nanoid", "3.3.18")
     resolution("on-headers", "1.1.0")
@@ -86,7 +86,7 @@ rootProject.plugins.withType<YarnPlugin> {
     resolution("terser", "5.51.4")
     resolution("uuid", "11.1.1")
     resolution("websocket-driver", "0.8.3")
-    resolution("ws", "8.23.0")
+    resolution("ws", "8.23.4")
   }
   rootProject.the<NodeJsRootExtension>().apply {
     versions.webpackDevServer.version = "5.2.6"
